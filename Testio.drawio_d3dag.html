@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>D3DAG Visualization - Strona-1</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .node {
+            cursor: pointer;
+        }
+        .node circle {
+            fill: #69b3a2;
+            stroke: #333;
+            stroke-width: 2px;
+        }
+        .node text {
+            font-size: 12px;
+            font-family: Arial, sans-serif;
+            text-anchor: middle;
+            dy: 0.35em;
+        }
+        .link {
+            fill: none;
+            stroke: #999;
+            stroke-width: 2px;
+        }
+        .tooltip {
+            position: absolute;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .info {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #e8f4f8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 D3DAG Visualization</h1>
+        <div class="info">
+            <h3>📊 Strona-1</h3>
+            <p><strong>Source:</strong> Testio.drawio.xml</p>
+            <p><strong>Nodes:</strong> 5 | <strong>Relationships:</strong> 16</p>
+        </div>
+        <div id="visualization"></div>
+    </div>
+    
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        const data = {"diagram_name": "Strona-1", "nodes": [{"id": "nwclelm2Sic2qAmiSeI--1", "label": "DNode", "custom_vars": {"value": "DNode"}, "type": "vertex"}, {"id": "nwclelm2Sic2qAmiSeI--2", "label": "KNode", "custom_vars": {"value": "KNode"}, "type": "vertex"}, {"id": "ITeIQd66NaXXNHxuxJYB-4", "label": "Cmode", "custom_vars": {"value": "Cmode"}, "type": "vertex"}, {"id": "nwclelm2Sic2qAmiSeI--6", "label": "WDRNode", "custom_vars": {"label": "WDRNode", "link": "https://gmhub.roll20.net/"}, "type": "user_object"}, {"id": "nwclelm2Sic2qAmiSeI--4", "label": "TNode", "custom_vars": {"label": "TNode", "pvar": "20"}, "type": "object"}], "edges": [{"source": "nwclelm2Sic2qAmiSeI--1", "target": "nwclelm2Sic2qAmiSeI--4", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "Mistrzu"}, {"source": "nwclelm2Sic2qAmiSeI--4", "target": "nwclelm2Sic2qAmiSeI--1", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "Mistrzu"}, {"source": "nwclelm2Sic2qAmiSeI--1", "target": "ITeIQd66NaXXNHxuxJYB-4", "custom_vars": {"endArrow": "classic", "endFill": "1"}}, {"source": "nwclelm2Sic2qAmiSeI--2", "target": "nwclelm2Sic2qAmiSeI--1", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "True"}, {"source": "nwclelm2Sic2qAmiSeI--6", "target": "nwclelm2Sic2qAmiSeI--1", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "Ze \u015blin\u0105"}, {"source": "ITeIQd66NaXXNHxuxJYB-4", "target": "nwclelm2Sic2qAmiSeI--2", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "True"}, {"source": "nwclelm2Sic2qAmiSeI--2", "target": "ITeIQd66NaXXNHxuxJYB-4", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "True"}, {"source": "ITeIQd66NaXXNHxuxJYB-4", "target": "nwclelm2Sic2qAmiSeI--4", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "False"}, {"source": "nwclelm2Sic2qAmiSeI--1", "target": "nwclelm2Sic2qAmiSeI--4", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "Mistrzu"}, {"source": "nwclelm2Sic2qAmiSeI--4", "target": "nwclelm2Sic2qAmiSeI--1", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "Mistrzu"}, {"source": "nwclelm2Sic2qAmiSeI--1", "target": "ITeIQd66NaXXNHxuxJYB-4", "custom_vars": {"endArrow": "classic", "endFill": "1"}}, {"source": "nwclelm2Sic2qAmiSeI--2", "target": "nwclelm2Sic2qAmiSeI--1", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "True"}, {"source": "nwclelm2Sic2qAmiSeI--6", "target": "nwclelm2Sic2qAmiSeI--1", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "Ze \u015blin\u0105"}, {"source": "ITeIQd66NaXXNHxuxJYB-4", "target": "nwclelm2Sic2qAmiSeI--2", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "True"}, {"source": "nwclelm2Sic2qAmiSeI--2", "target": "ITeIQd66NaXXNHxuxJYB-4", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "True"}, {"source": "ITeIQd66NaXXNHxuxJYB-4", "target": "nwclelm2Sic2qAmiSeI--4", "custom_vars": {"endArrow": "classic", "endFill": "1"}, "label": "False"}], "metadata": {"total_nodes": 5, "total_edges": 16, "source_file": "Testio.drawio.xml"}};
+        
+        // Set up SVG
+        const width = 800;
+        const height = 600;
+        const svg = d3.select("#visualization")
+            .append("svg")
+            .attr("width", width)
+            .attr("height", height);
+        
+        // Create tooltip
+        const tooltip = d3.select("#tooltip");
+        
+        // Create simulation
+        const simulation = d3.forceSimulation(data.nodes)
+            .force("link", d3.forceLink(data.edges).id(d => d.id).distance(100))
+            .force("charge", d3.forceManyBody().strength(-300))
+            .force("center", d3.forceCenter(width / 2, height / 2));
+        
+        // Create links
+        const link = svg.append("g")
+            .selectAll("line")
+            .data(data.edges)
+            .enter().append("line")
+            .attr("class", "link")
+            .attr("stroke-width", 2)
+            .attr("marker-end", function(d) {
+                // Add arrow markers for edges that have arrow information
+                if (d.custom_vars && (d.custom_vars.startArrow || d.custom_vars.endArrow)) {
+                    return "url(#arrowhead)";
+                }
+                return null;
+            });
+        
+        // Create edge labels
+        const edgeLabels = svg.append("g")
+            .selectAll("text")
+            .data(data.edges.filter(d => d.label))
+            .enter().append("text")
+            .attr("class", "edge-label")
+            .attr("text-anchor", "middle")
+            .attr("dy", -5)
+            .style("font-size", "10px")
+            .style("fill", "#333")
+            .style("background", "white")
+            .style("padding", "2px")
+            .text(d => d.label);
+        
+        // Define arrow marker
+        const defs = svg.append("defs");
+        defs.append("marker")
+            .attr("id", "arrowhead")
+            .attr("viewBox", "0 -5 10 10")
+            .attr("refX", 25)
+            .attr("refY", 0)
+            .attr("orient", "auto")
+            .attr("markerWidth", 6)
+            .attr("markerHeight", 6)
+            .attr("xoverflow", "visible")
+            .append("svg:path")
+            .attr("d", "M 0,-5 L 10 ,0 L 0,5")
+            .attr("fill", "#999")
+            .style("stroke", "none");
+        
+        // Create nodes
+        const node = svg.append("g")
+            .selectAll("g")
+            .data(data.nodes)
+            .enter().append("g")
+            .attr("class", "node")
+            .call(d3.drag()
+                .on("start", dragstarted)
+                .on("drag", dragged)
+                .on("end", dragended));
+        
+        // Add circles to nodes
+        node.append("circle")
+            .attr("r", 20)
+            .on("mouseover", function(event, d) {
+                tooltip.style("opacity", 1);
+                let tooltipContent = `<strong>${d.label}</strong><br/>ID: ${d.id}<br/>Type: ${d.type}`;
+                if (d.custom_vars && Object.keys(d.custom_vars).length > 0) {
+                    tooltipContent += "<br/><br/>Custom Variables:";
+                    for (const [key, value] of Object.entries(d.custom_vars)) {
+                        tooltipContent += `<br/>• ${key}: ${value}`;
+                    }
+                }
+                tooltip.html(tooltipContent);
+            })
+            .on("mousemove", function(event) {
+                tooltip.style("left", (event.pageX + 10) + "px")
+                       .style("top", (event.pageY - 10) + "px");
+            })
+            .on("mouseout", function() {
+                tooltip.style("opacity", 0);
+            });
+        
+        // Add text to nodes
+        node.append("text")
+            .attr("dy", 0.35)
+            .attr("text-anchor", "middle")
+            .style("font-size", "10px")
+            .style("font-weight", "bold")
+            .text(d => d.label.length > 15 ? d.label.substring(0, 15) + "..." : d.label);
+        
+        // Update positions on simulation tick
+        simulation.on("tick", () => {
+            link
+                .attr("x1", d => d.source.x)
+                .attr("y1", d => d.source.y)
+                .attr("x2", d => d.target.x)
+                .attr("y2", d => d.target.y);
+            
+            node
+                .attr("transform", d => `translate(${d.x},${d.y})`);
+            
+            // Position edge labels at midpoint of edges
+            edgeLabels
+                .attr("x", d => (d.source.x + d.target.x) / 2)
+                .attr("y", d => (d.source.y + d.target.y) / 2);
+        });
+        
+        // Drag functions
+        function dragstarted(event, d) {
+            if (!event.active) simulation.alphaTarget(0.3).restart();
+            d.fx = d.x;
+            d.fy = d.y;
+        }
+        
+        function dragged(event, d) {
+            d.fx = event.x;
+            d.fy = event.y;
+        }
+        
+        function dragended(event, d) {
+            if (!event.active) simulation.alphaTarget(0);
+            d.fx = null;
+            d.fy = null;
+        }
+    </script>
+</body>
+</html>

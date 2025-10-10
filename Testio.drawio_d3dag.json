@@ -1,0 +1,196 @@
+{
+  "diagram_name": "Strona-1",
+  "nodes": [
+    {
+      "id": "nwclelm2Sic2qAmiSeI--1",
+      "label": "DNode",
+      "custom_vars": {
+        "value": "DNode"
+      },
+      "type": "vertex"
+    },
+    {
+      "id": "nwclelm2Sic2qAmiSeI--2",
+      "label": "KNode",
+      "custom_vars": {
+        "value": "KNode"
+      },
+      "type": "vertex"
+    },
+    {
+      "id": "ITeIQd66NaXXNHxuxJYB-4",
+      "label": "Cmode",
+      "custom_vars": {
+        "value": "Cmode"
+      },
+      "type": "vertex"
+    },
+    {
+      "id": "nwclelm2Sic2qAmiSeI--6",
+      "label": "WDRNode",
+      "custom_vars": {
+        "label": "WDRNode",
+        "link": "https://gmhub.roll20.net/"
+      },
+      "type": "user_object"
+    },
+    {
+      "id": "nwclelm2Sic2qAmiSeI--4",
+      "label": "TNode",
+      "custom_vars": {
+        "label": "TNode",
+        "pvar": "20"
+      },
+      "type": "object"
+    }
+  ],
+  "edges": [
+    {
+      "source": "nwclelm2Sic2qAmiSeI--1",
+      "target": "nwclelm2Sic2qAmiSeI--4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "Mistrzu"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--4",
+      "target": "nwclelm2Sic2qAmiSeI--1",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "Mistrzu"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--1",
+      "target": "ITeIQd66NaXXNHxuxJYB-4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      }
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--2",
+      "target": "nwclelm2Sic2qAmiSeI--1",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "True"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--6",
+      "target": "nwclelm2Sic2qAmiSeI--1",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "Ze śliną"
+    },
+    {
+      "source": "ITeIQd66NaXXNHxuxJYB-4",
+      "target": "nwclelm2Sic2qAmiSeI--2",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "True"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--2",
+      "target": "ITeIQd66NaXXNHxuxJYB-4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "True"
+    },
+    {
+      "source": "ITeIQd66NaXXNHxuxJYB-4",
+      "target": "nwclelm2Sic2qAmiSeI--4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "False"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--1",
+      "target": "nwclelm2Sic2qAmiSeI--4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "Mistrzu"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--4",
+      "target": "nwclelm2Sic2qAmiSeI--1",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "Mistrzu"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--1",
+      "target": "ITeIQd66NaXXNHxuxJYB-4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      }
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--2",
+      "target": "nwclelm2Sic2qAmiSeI--1",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "True"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--6",
+      "target": "nwclelm2Sic2qAmiSeI--1",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "Ze śliną"
+    },
+    {
+      "source": "ITeIQd66NaXXNHxuxJYB-4",
+      "target": "nwclelm2Sic2qAmiSeI--2",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "True"
+    },
+    {
+      "source": "nwclelm2Sic2qAmiSeI--2",
+      "target": "ITeIQd66NaXXNHxuxJYB-4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "True"
+    },
+    {
+      "source": "ITeIQd66NaXXNHxuxJYB-4",
+      "target": "nwclelm2Sic2qAmiSeI--4",
+      "custom_vars": {
+        "endArrow": "classic",
+        "endFill": "1"
+      },
+      "label": "False"
+    }
+  ],
+  "metadata": {
+    "total_nodes": 5,
+    "total_edges": 16,
+    "source_file": "Testio.drawio.xml"
+  }
+}
